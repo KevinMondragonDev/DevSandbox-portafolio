@@ -152,51 +152,53 @@ function facadeTexture() {
 function screenTexture(kind) {
   const W = 1024, H = kind === "tablet" ? 1400 : 620;
   return canvasTex(W, H, (g) => {
-    g.fillStyle = "#0c1622"; g.fillRect(0, 0, W, H);
-    g.fillStyle = "#12233a"; g.fillRect(0, 0, W, 40);
-    g.font = `400 22px ${MONO}`; g.fillStyle = "#8fb4dc";
+    g.fillStyle = "#0a0f1f"; g.fillRect(0, 0, W, H);
+    g.fillStyle = "#121a33"; g.fillRect(0, 0, W, 40);
+    const bar = g.createLinearGradient(0, 0, W, 0); bar.addColorStop(0, "#5eead4"); bar.addColorStop(1, "#a78bfa"); g.fillStyle = bar; g.fillRect(0, 40, W, 3);
+    g.font = `400 22px ${MONO}`; g.fillStyle = "#5eead4";
     if (kind === "pipeline") {
       g.fillText("campaign_pipeline.py — emr-serverless", 20, 28);
       const nodes = [["oracle", "campañas"], ["pyspark", "emr serverless"], ["s3", "parquet"], ["adobe aep", "api rest"]];
       nodes.forEach(([a, b], i) => {
         const x = 40 + i * 245, y = 150;
-        g.strokeStyle = "#8fb4dc"; g.lineWidth = 3; g.strokeRect(x, y, 190, 110);
-        g.fillStyle = "rgba(143,180,220,0.12)"; g.fillRect(x, y, 190, 110);
+        g.strokeStyle = "#5eead4"; g.lineWidth = 3; g.strokeRect(x, y, 190, 110);
+        g.fillStyle = "rgba(94,234,212,0.10)"; g.fillRect(x, y, 190, 110);
         g.fillStyle = "#e6eef8"; g.font = `600 28px ${MONO}`; g.fillText(a, x + 16, y + 48);
-        g.fillStyle = "#8fb4dc"; g.font = `400 20px ${MONO}`; g.fillText(b, x + 16, y + 82);
+        g.fillStyle = "#5eead4"; g.font = `400 20px ${MONO}`; g.fillText(b, x + 16, y + 82);
         if (i < 3) { g.beginPath(); g.moveTo(x + 192, y + 55); g.lineTo(x + 243, y + 55); g.stroke();
           g.beginPath(); g.moveTo(x + 235, y + 47); g.lineTo(x + 243, y + 55); g.lineTo(x + 235, y + 63); g.stroke(); }
       });
       g.font = `400 21px ${MONO}`;
       const log = ["23:02:11  job submitted  app=campaigns", "23:02:48  read oracle  rows=1,284,903", "23:05:30  write s3  parquet partitions=24",
         "23:06:02  validate  nulls=0  dupes=0", "23:06:41  export csv → aep  status=200", "23:06:42  done  elapsed=4m31s"];
-      log.forEach((l, i) => { g.fillStyle = i === 5 ? "#e6eef8" : "#6f8fb3"; g.fillText(l, 40, 340 + i * 38); });
+      log.forEach((l, i) => { g.fillStyle = i === 5 ? "#e6eef8" : "#8b93d6"; g.fillText(l, 40, 340 + i * 38); });
     } else if (kind === "chart") {
       g.fillText("tiempos por ejecución (min)", 20, 28);
-      g.strokeStyle = "rgba(143,180,220,0.25)"; g.lineWidth = 1;
+      g.strokeStyle = "rgba(167,139,250,0.22)"; g.lineWidth = 1;
       for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(60, 110 + i * 80); g.lineTo(W - 40, 110 + i * 80); g.stroke(); }
-      g.strokeStyle = "#8fb4dc"; g.lineWidth = 4; g.beginPath();
+      const line = g.createLinearGradient(60, 0, W - 40, 0); line.addColorStop(0, "#a78bfa"); line.addColorStop(1, "#5eead4");
+      g.strokeStyle = line; g.lineWidth = 4; g.beginPath();
       for (let i = 0; i <= 30; i++) {
         const x = 60 + i * ((W - 100) / 30), y = 230 + (i < 15 ? 0 : 160) + Math.sin(i * 1.7) * 22 + range(-10, 10);
         i ? g.lineTo(x, y) : g.moveTo(x, y);
       }
       g.stroke();
       g.fillStyle = "#e6eef8"; g.font = `600 30px ${MONO}`; g.fillText("−50%", W - 190, 330);
-      g.fillStyle = "#6f8fb3"; g.font = `400 20px ${MONO}`; g.fillText("antes          ·          después", 330, 560);
+      g.fillStyle = "#8b93d6"; g.font = `400 20px ${MONO}`; g.fillText("antes          ·          después", 330, 560);
     } else if (kind === "code") {
       g.fillText("~/nightbuilds", 20, 28);
       const lines = [
-        ["#8fb4dc", "from pyspark.sql import functions as F"], ["", ""],
-        ["#c9b98f", "def limpiar(df):"], ["#e6eef8", "    return (df.dropDuplicates([\"id_cliente\"])"],
+        ["#5eead4", "from pyspark.sql import functions as F"], ["", ""],
+        ["#c4b5fd", "def limpiar(df):"], ["#e6eef8", "    return (df.dropDuplicates([\"id_cliente\"])"],
         ["#e6eef8", "              .filter(F.col(\"email\").isNotNull())"], ["#e6eef8", "              .withColumn(\"fecha\", F.to_date(\"ts\")))"],
-        ["", ""], ["#6f8fb3", "# pendiente: pruebas de calidad"], ["#e6eef8", "df = limpiar(spark.read.parquet(RAW))"],
+        ["", ""], ["#8b93d6", "# pendiente: pruebas de calidad"], ["#e6eef8", "df = limpiar(spark.read.parquet(RAW))"],
         ["#e6eef8", "df.write.mode(\"overwrite\").parquet(CURATED)"]];
       g.font = `400 26px ${MONO}`;
       lines.forEach(([c, t], i) => { g.fillStyle = c || "#e6eef8"; g.fillText(t, 40, 100 + i * 46); });
     } else {
       g.fillText("dic", 20, 28);
       g.fillStyle = "#e6eef8"; g.font = `400 260px ${DISPLAY}`; g.fillText("25", 120, 460);
-      g.font = `400 34px ${MONO}`; g.fillStyle = "#8fb4dc";
+      g.font = `400 34px ${MONO}`; g.fillStyle = "#5eead4";
       ["nieve 80%", "-3 °C", "", "pendientes", "· data lake", "· pipeline banco"].forEach((t, i) => g.fillText(t, 120, 640 + i * 64));
     }
     // reflejo y textura de pantalla
@@ -406,7 +408,7 @@ export async function startRoom({ canvas, reduceMotion }) {
     const ring = new THREE.Mesh(new THREE.TorusGeometry(0.018, 0.004, 8, 20), mat("#b8ab90", 0.5));
     ring.position.set(wi.x, topY - drop - 0.03, Z0 + 0.05); g.add(ring);
     // luz fría que entra
-    const wl = new THREE.RectAreaLight("#9fb0d6", 1.6, wi.w, h * 0.7);
+    const wl = new THREE.RectAreaLight("#9fa3ea", 1.6, wi.w, h * 0.7);
     wl.position.set(wi.x, sillY + h * 0.38, Z0 + 0.02); wl.lookAt(wi.x, sillY + h * 0.2, 0); scene.add(wl);
     // radiador
     for (let k = 0; k < 13; k++) rbox(0.045, 0.55, 0.13, 0.015, mat("#a39b8a", 0.55), wi.x - 0.39 + k * 0.065, 0.42, Z0 + 0.12, scene);
@@ -434,6 +436,11 @@ export async function startRoom({ canvas, reduceMotion }) {
     }
   }
   box(0.9, 0.18, 0.05, woodDark, shelfX, 2.72, Z0 + 0.04, scene);
+  // tira LED bajo la repisa: violeta hacia el escritorio
+  const ledMat = (c) => new THREE.MeshBasicMaterial({ color: c, toneMapped: false });
+  box(0.78, 0.008, 0.012, ledMat("#b9a6ff"), shelfX, 1.93, Z0 + 0.2, scene);
+  const shelfLed = new THREE.RectAreaLight("#8b5cf6", 5, 0.78, 0.18);
+  shelfLed.position.set(shelfX, 1.925, Z0 + 0.2); shelfLed.lookAt(shelfX, 0, Z0 + 0.35); scene.add(shelfLed);
 
   /* --- El escritorio --- */
   const woodT = await Promise.all(["diff", "nor_gl", "arm"].map((k) => tl.loadAsync(`m/table/${k}.jpg`).then((t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2.2, 1); if (k === "diff") t.colorSpace = THREE.SRGBColorSpace; return t; }))).catch(() => null);
@@ -452,6 +459,21 @@ export async function startRoom({ canvas, reduceMotion }) {
   }
   cyl(0.04, 0.036, 0.095, mat("#e9e2d3", 0.4), 0.62, 0.83, dz + 0.05, desk);
   const tray = cyl(0.11, 0.1, 0.02, mat("#cfc8b9", 0.4), -0.55, 0.79, dz + 0.22, desk);
+  // tira LED detrás del escritorio: baña la pared de turquesa a violeta
+  const strip = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.01, 0.012), new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false }));
+  { const pos = strip.geometry.attributes.position, cols = [], a = new THREE.Color("#5eead4"), b = new THREE.Color("#a78bfa"), c = new THREE.Color();
+    for (let i = 0; i < pos.count; i++) { c.copy(a).lerp(b, (pos.getX(i) + 1.15) / 2.3); cols.push(c.r, c.g, c.b); }
+    strip.geometry.setAttribute("color", new THREE.Float32BufferAttribute(cols, 3)); }
+  strip.position.set(0.2, 0.79, Z0 + 0.1); desk.add(strip);
+  for (const [x, col] of [[-0.45, "#3fd6c2"], [0.85, "#8b6cf6"]]) {
+    const wash = new THREE.RectAreaLight(col, 4, 1.15, 0.3);
+    wash.position.set(x, 0.8, Z0 + 0.08); wash.lookAt(x, 1.9, Z0 - 0.6); scene.add(wash);
+    // y bajo el tablero, un charco de luz en el piso
+    const under = new THREE.RectAreaLight(col, 5, 1.15, 0.45);
+    under.position.set(x, 0.725, dz + 0.3); under.lookAt(x, 0, dz + 0.55); scene.add(under);
+  }
+  const lip = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.006, 0.006), strip.material); lip.geometry.setAttribute("color", strip.geometry.attributes.color.clone());
+  lip.position.set(0.2, 0.733, dz + 0.37); desk.add(lip);
   // pantallas
   const monitors = new THREE.Group(); scene.add(monitors);
   const screens = [
@@ -466,7 +488,7 @@ export async function startRoom({ canvas, reduceMotion }) {
     scr.position.z = 0.0005; g.add(scr);
     cyl(0.018, 0.018, s.y - 0.79, bezel, 0, -(s.y - 0.79) / 2, -0.05, g);
     box(0.22, 0.012, 0.16, bezel, 0, -(s.y - 0.785), -0.05, g);
-    const rl = new THREE.RectAreaLight("#8fb4dc", 5.5, s.w, s.h);
+    const rl = new THREE.RectAreaLight(s.kind === "chart" ? "#9d8cff" : "#5fe0d0", 5.5, s.w, s.h);
     rl.position.set(0, 0, 0.02); rl.lookAt(0, -0.2, 3); g.add(rl);
   }
   // laptop
@@ -476,7 +498,7 @@ export async function startRoom({ canvas, reduceMotion }) {
   box(0.36, 0.23, 0.01, mat("#2a2a2d", 0.4), 0, 0.115, 0, lid);
   const lscr = new THREE.Mesh(new THREE.PlaneGeometry(0.33, 0.2), new THREE.MeshStandardMaterial({ color: "#000", emissive: "#fff", emissiveMap: screenTexture("code"), emissiveIntensity: 1.15 }));
   lscr.position.set(0, 0.115, 0.0055); lid.add(lscr);
-  const ll = new THREE.RectAreaLight("#8fb4dc", 3, 0.33, 0.2); ll.position.set(0, 0.115, 0.02); ll.lookAt(0, 0, 3); lid.add(ll);
+  const ll = new THREE.RectAreaLight("#5fe0d0", 3, 0.33, 0.2); ll.position.set(0, 0.115, 0.02); ll.lookAt(0, 0, 3); lid.add(ll);
   // tableta en brazo
   const tab = new THREE.Group(); tab.position.set(-0.62, 1.08, dz - 0.12); tab.rotation.y = 0.25; monitors.add(tab);
   rbox(0.19, 0.27, 0.012, 0.01, bezel, 0, 0, -0.007, tab);
@@ -540,7 +562,7 @@ export async function startRoom({ canvas, reduceMotion }) {
   for (const [x, z] of [[-0.18, -0.15], [0.18, -0.15], [-0.18, 0.15], [0.18, 0.15]]) box(0.03, 0.9, 0.03, metal, x, 0.45, z, rig);
   for (const y of [0.3, 0.62, 0.9]) { box(0.39, 0.03, 0.03, metal, 0, y, -0.15, rig); box(0.39, 0.03, 0.03, metal, 0, y, 0.15, rig); box(0.03, 0.03, 0.33, metal, -0.18, y, 0, rig); box(0.03, 0.03, 0.33, metal, 0.18, y, 0, rig); }
   box(0.22, 0.14, 0.16, mat("#2c2c30", 0.5), 0, 0.42, 0, rig);
-  const led = new THREE.Mesh(new THREE.SphereGeometry(0.012, 8, 8), new THREE.MeshBasicMaterial({ color: "#9fd0ff" }));
+  const led = new THREE.Mesh(new THREE.SphereGeometry(0.012, 8, 8), new THREE.MeshBasicMaterial({ color: "#5eead4" }));
   led.position.set(0.06, 0.45, 0.085); rig.add(led);
   for (let i = 0; i < 5; i++) rbox(range(0.08, 0.2), range(0.04, 0.1), range(0.08, 0.16), 0.01, mat(["#2a2d33", "#6b3a2c", "#c8c2b5"][i % 3], 0.6), -2.5 + i * 0.12, benchY + 0.04, Z0 + 0.78, scene);
 
@@ -652,7 +674,7 @@ export async function startRoom({ canvas, reduceMotion }) {
   // un poco de luz de pasillo por la puerta
   const hall = new THREE.PointLight("#ff9f5c", 0.8, 3, 2); hall.position.set(-RW / 2 + 0.4, 1.4, 0.6); scene.add(hall);
 
-  scene.add(new THREE.HemisphereLight("#2b3550", "#1a120b", 0.3));
+  scene.add(new THREE.HemisphereLight("#2c2f66", "#1a120b", 0.32));
   const bounce = new THREE.PointLight("#ffc98f", 1.4, 0, 2); bounce.position.set(0.2, 2.35, -0.6); scene.add(bounce);
   const corkFill = new THREE.PointLight("#ffd2a0", 0.9, 4, 2); corkFill.position.set(1.9, 2.7, -1.7); scene.add(corkFill);
 
