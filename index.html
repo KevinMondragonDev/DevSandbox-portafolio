@@ -4,358 +4,81 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kevin Mondragon Tapia</title>
-<meta name="description" content="Backend Developer (Java · Spring Boot) en transición a Data Engineering. CV y proyectos.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap">
-<style>
-  /* Bauhaus: retícula de una columna, filetes negros gruesos, tipografía geométrica y los tres primarios en formas básicas. */
-  :root {
-    --bg: #f2eee3;
-    --fg: #161514;
-    --muted: #57534b;
-    --red: #c93a2b;
-    --blue: #27559f;
-    --yellow: #e8b424;
-    --on-red: #fff;
-    --on-blue: #fff;
-    --on-yellow: #161514;
-    --wash-yellow: #f1e3b4;
-    --wash-blue: #d9e1ee;
-    --wash-red: #f0d5cc;
-    --cell: #e6dfce;
-    --soon-bg: #e4e2dd;
-    --soon-line: #a9a59c;
-    --soon-fg: #5f5c56;
-    color-scheme: light;
-    --font: "Jost", Futura, "Century Gothic", "Avenir Next", sans-serif;
-  }
-
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    padding-inline: 20px;
-    padding-block: 0 64px;
-    background: var(--bg);
-    color: var(--fg);
-    font: 400 1.0625rem/1.55 var(--font);
-    -webkit-font-smoothing: antialiased;
-  }
-  body::before {
-    content: ""; display: block; height: 12px; margin-inline: -20px;
-    background: linear-gradient(90deg, var(--red) 0 56%, var(--yellow) 56% 82%, var(--blue) 82%);
-  }
-  html[data-lang="es"] [lang="en"],
-  html[data-lang="en"] [lang="es"] { display: none; }
-
-  ::selection { background: var(--yellow); color: #161514; }
-  a { color: inherit; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-  a:hover { color: var(--red); }
-  a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-
-  .wrap { max-width: 860px; margin-inline: auto; }
-
-  /* Barra superior */
-  .top {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;
-    padding-block: 18px;
-    border-bottom: 3px solid var(--fg);
-    font: 600 0.8125rem/1 var(--font); letter-spacing: 0.12em; text-transform: uppercase;
-  }
-  .top nav { display: flex; flex-wrap: wrap; gap: 22px; }
-  .top a { text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
-  .top nav a::before { content: ""; width: 9px; height: 9px; flex: none; background: var(--fg); }
-  .top nav a[href="#experiencia"]::before { background: var(--red); }
-  .top nav a[href="#habilidades"]::before { background: var(--blue); border-radius: 50%; }
-  .top nav a[href="#educacion"]::before { background: var(--yellow); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-  .top a:hover { color: var(--red); }
-  .top .actions { display: flex; gap: 10px; }
-  button {
-    font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer;
-    color: var(--fg); background: none; border: 2px solid var(--fg); border-radius: 0; padding: 7px 10px;
-  }
-  button:hover { background: var(--fg); color: var(--bg); }
-  #lang { background: var(--fg); color: var(--bg); min-width: 40px; }
-  #lang:hover { background: var(--red); border-color: var(--red); color: #fff; }
-
-  /* Cabecera */
-  header.intro { position: relative; isolation: isolate; padding-block: 52px 48px; }
-  header.intro::before { /* círculo amarillo pálido */
-    content: ""; position: absolute; z-index: -1; right: 0; top: 28px; width: min(260px, 60%); aspect-ratio: 1;
-    border-radius: 50%; background: var(--wash-yellow);
-  }
-  .who { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 36px; margin-bottom: 30px; }
-  .who > div:not(.figure) { min-width: 0; flex: 1 1 320px; }
-  .figure { position: relative; width: 172px; height: 172px; flex: none; }
-  .figure::before { /* cuadrado rojo */
-    content: ""; position: absolute; left: 0; bottom: 0; width: 108px; height: 108px; background: var(--red);
-  }
-  .figure::after { /* triángulo amarillo */
-    content: ""; position: absolute; right: 0; top: 0; width: 92px; height: 92px; background: var(--yellow);
-    clip-path: polygon(0 0, 100% 0, 100% 100%);
-  }
-  .figure i { /* cuarto de círculo azul */
-    position: absolute; right: 0; bottom: 0; width: 70px; height: 70px; background: var(--blue);
-    border-radius: 0 0 100% 0;
-  }
-  .photo {
-    position: absolute; z-index: 1; left: 22px; top: 22px; width: 128px; height: 128px;
-    border-radius: 50%; object-fit: cover; border: 4px solid var(--fg);
-  }
-  h1 {
-    margin: 0 0 14px;
-    font-size: clamp(2.25rem, 7.2vw, 3.75rem); line-height: 0.95; font-weight: 700; letter-spacing: -0.01em;
-    text-transform: uppercase; text-wrap: balance;
-  }
-  h1::after { content: ""; display: inline-block; width: 0.2em; height: 0.2em; margin-left: 0.1em; border-radius: 50%; background: var(--red); }
-  .role { margin: 0; font: 600 0.875rem/1.5 var(--font); letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); }
-  .summary { margin: 0 0 24px; max-width: 62ch; font-size: 1.125rem; }
-  .contact {
-    display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; list-style: none;
-    font: 500 0.9375rem/1.6 var(--font); color: var(--muted);
-  }
-
-  /* Secciones: cada una lleva su forma (cuadrado, círculo, triángulo) */
-  section {
-    display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 16px 32px;
-    padding-block: 34px;
-    border-top: 3px solid var(--fg);
-    --c: var(--fg); --on-c: var(--bg); --wash: transparent;
-  }
-  #experiencia { --c: var(--red); --on-c: var(--on-red); --wash: var(--wash-red); }
-  #habilidades { --c: var(--blue); --on-c: var(--on-blue); --wash: var(--wash-blue); }
-  #formacion h2::before { transform: rotate(45deg) scale(0.85); }
-  #educacion { --c: var(--yellow); --on-c: var(--on-yellow); --wash: var(--wash-yellow); }
-  h2 {
-    display: flex; align-items: center; gap: 10px; align-self: start; justify-self: start;
-    margin: 0; padding: 7px 12px 7px 10px;
-    background: var(--c); color: var(--on-c);
-    font: 700 0.8125rem/1.4 var(--font); letter-spacing: 0.14em; text-transform: uppercase;
-  }
-  h2::before { content: ""; width: 12px; height: 12px; flex: none; background: var(--on-c); }
-  #habilidades h2::before { border-radius: 50%; }
-  #educacion h2::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-  #proyectos h2::before { border-radius: 50% 50% 0 0; }
-
-  .items { display: grid; gap: 28px; min-width: 0; }
-  .item h3 { margin: 0; font-size: 1.1875rem; font-weight: 600; line-height: 1.3; }
-  .item h3 a { text-decoration: none; }
-  .item h3 a::after { content: " ↗"; font-weight: 400; color: var(--red); }
-  .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; }
-  .meta { padding: 1px 8px; background: var(--wash); font: 500 0.8125rem/1.6 var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .sub { margin: 2px 0 0; color: var(--muted); }
-  .item p { margin: 8px 0 0; max-width: 62ch; }
-  .item ul { margin: 8px 0 0; padding: 0; list-style: none; max-width: 62ch; }
-  .item li { position: relative; margin-top: 6px; padding-left: 20px; }
-  .item li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 10px; height: 3px; background: var(--c); }
-  .stack { margin-top: 8px; font: 500 0.875rem/1.6 var(--font); color: var(--muted); }
-  /* Proyectos: lo terminado destacado; lo pendiente, en gris «en construcción». */
-  .lead { margin: 0; max-width: 62ch; font-size: 1.125rem; }
-  .tally { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
-  .tally li { display: flex; align-items: baseline; gap: 8px; padding: 6px 12px; border: 2px solid var(--fg); font: 500 0.875rem/1.5 var(--font); }
-  .tally b { font-size: 1.375rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
-  .tally .pend { border: 2px dashed var(--soon-line); color: var(--soon-fg); background: var(--soon-bg); }
-  .cat { display: inline-block; padding: 1px 8px; border: 2px solid var(--fg); font: 600 0.8125rem/1.6 var(--font); letter-spacing: 0.06em; white-space: nowrap; }
-  .cat.night { background: var(--fg); color: var(--bg); }
-  .cat.done { background: var(--yellow); color: var(--on-yellow); }
-  .feat { padding: 20px; border: 3px solid var(--fg); box-shadow: 8px 8px 0 var(--yellow); }
-  .feat .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-  .feat h3 { font-size: 1.5rem; line-height: 1.2; }
-  .item ul.nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; margin: 16px 0 6px; max-width: none; border: 2px solid var(--fg); }
-  .item ul.nums li { margin: 0; padding: 10px 12px; display: grid; gap: 2px; font: 500 0.75rem/1.4 var(--font); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); box-shadow: 1px 0 0 var(--fg), 0 1px 0 var(--fg); }
-  .item ul.nums li::before, .item ul.chips li::before { content: none; }
-  .nums b { font-size: 1.75rem; font-weight: 700; line-height: 1; letter-spacing: 0; color: var(--fg); font-variant-numeric: tabular-nums; }
-  .item ul.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; max-width: none; }
-  .item ul.chips li { margin: 0; padding: 2px 10px; background: var(--cell); font: 500 0.875rem/1.6 var(--font); }
-
-  .soon { display: grid; gap: 14px; margin-top: 8px; padding-top: 24px; border-top: 2px dashed var(--soon-line); }
-  .soon-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
-  .soon-head h3 { margin: 0; font-size: 1.1875rem; font-weight: 600; }
-  .progress { padding: 1px 8px; background: var(--soon-bg); color: var(--soon-fg); font: 500 0.8125rem/1.6 var(--font); letter-spacing: 0.08em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
-  .soon > .sub { margin: 0; max-width: 62ch; }
-  .group { display: grid; gap: 8px; }
-  .group h4, .group summary { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: 600 1rem/1.4 var(--font); }
-  .group p { margin: 0; max-width: 62ch; color: var(--muted); }
-  .count { font-variant-numeric: tabular-nums; color: var(--muted); }
-  details.group > summary { cursor: pointer; list-style: none; padding: 10px 12px; border: 2px dashed var(--soon-line); background: var(--soon-bg); }
-  details.group > summary::-webkit-details-marker { display: none; }
-  details.group > summary .more { margin-left: auto; font-weight: 500; text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-  details.group > summary .more::after { content: " +"; }
-  details.group[open] > summary .more::after { content: " −"; }
-  details.group > summary:hover .more { color: var(--red); }
-  details.group > summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-  details.group[open] > summary { margin-bottom: 4px; }
-  .soon-grid { margin: 4px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
-  .soon-grid li { position: relative; padding: 22px 12px 12px; background: var(--soon-bg); border: 2px dashed var(--soon-line); color: var(--soon-fg); }
-  .soon-grid li::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 10px; background: repeating-linear-gradient(-45deg, var(--soon-line) 0 8px, transparent 8px 16px); }
-  .soon-grid h4 { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.3; }
-  .soon-grid a { color: inherit; text-decoration-color: var(--soon-line); }
-  .soon-grid a::after { content: " ↗"; font-weight: 400; }
-  .soon-grid a:hover { color: var(--fg); }
-  .soon-grid p { margin: 4px 0 0; font-size: 0.9375rem; line-height: 1.45; color: inherit; }
-  .soon-grid .stack { display: block; margin-top: 6px; font-size: 0.8125rem; color: var(--soon-fg); }
-  @media (max-width: 640px) { .feat { padding: 14px; box-shadow: 5px 5px 0 var(--yellow); } .feat h3 { font-size: 1.25rem; } }
-  .links { margin-top: 6px; font: 500 0.875rem/1.6 var(--font); display: flex; flex-wrap: wrap; gap: 4px 16px; }
-
-  dl.skills { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 10px 16px; margin: 0; }
-  dl.skills dt { font: 600 0.8125rem/2.05 var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-  dl.skills dd { margin: 0; }
-  dl.skills dt { border-left: 3px solid var(--c); padding-left: 10px; }
-
-  code { font: 0.9em ui-monospace, Menlo, Consolas, monospace; background: var(--cell); padding: 1px 5px; }
-
-  /* Educación continua: un calendario de 12 meses por año */
-  .legend {
-    display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0; padding: 0; list-style: none;
-    font: 500 0.8125rem/1.6 var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
-  }
-  .legend li { display: flex; align-items: center; gap: 8px; }
-  .legend i, .entries i { width: 12px; height: 12px; flex: none; background: var(--k); }
-  .year { display: grid; gap: 12px; min-width: 0; }
-  .year h3 { margin: 0; font-size: 2rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
-  .months { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; }
-  .months li {
-    display: grid; place-items: center; aspect-ratio: 1; background: var(--cell); color: var(--muted);
-    font: 600 0.75rem/1 var(--font); letter-spacing: 0.06em; text-transform: uppercase;
-  }
-  .months li.off { background: none; box-shadow: inset 0 0 0 1px var(--cell); }
-  .months li.on { background: var(--k); color: var(--on-k); }
-  .entries { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .entries li { display: grid; grid-template-columns: 12px 3.2em minmax(0, 1fr); gap: 10px; align-items: baseline; }
-  .entries i { align-self: center; }
-  .entries .when { font: 600 0.8125rem/1.6 var(--font); letter-spacing: 0.08em; text-transform: uppercase; }
-  .entries b { font-weight: 600; }
-  .entries small { font-size: 1em; color: var(--muted); }
-  .note { margin: 0; max-width: 62ch; color: var(--muted); }
-
-  footer {
-    display: flex; align-items: center; gap: 8px;
-    padding-top: 24px; border-top: 3px solid var(--fg);
-    font: 500 0.8125rem/1.6 var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
-  }
-  footer i { width: 12px; height: 12px; flex: none; background: var(--red); }
-  footer i:nth-child(2) { background: var(--blue); border-radius: 50%; }
-  footer i:nth-child(3) { background: var(--yellow); clip-path: polygon(50% 0, 100% 100%, 0 100%); margin-right: 8px; }
-
-  body::after {
-    content: ""; display: block; height: 12px; margin: 40px -20px -64px;
-    background: linear-gradient(90deg, var(--blue) 0 18%, var(--yellow) 18% 44%, var(--red) 44%);
-  }
-
-  @media (max-width: 640px) {
-    header.intro { padding-block: 32px 36px; }
-    .figure { width: 132px; height: 132px; }
-    .figure::before { width: 84px; height: 84px; }
-    .figure::after { width: 70px; height: 70px; }
-    .photo { left: 16px; top: 16px; width: 100px; height: 100px; }
-    .figure i { width: 54px; height: 54px; }
-    section { grid-template-columns: minmax(0, 1fr); padding-block: 28px; }
-    dl.skills { grid-template-columns: minmax(0, 1fr); gap: 0; }
-    dl.skills dd { margin-bottom: 10px; }
-    .months { gap: 3px; }
-    .months li { font-size: 0.625rem; letter-spacing: 0; }
-    .months li span { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-
-  /* Al imprimir, la página sale como CV sobrio */
-  @media print {
-    :root { --bg: #fff; --fg: #000; --muted: #444; --red: #000; --blue: #000; --yellow: #000; }
-    @page { margin: 14mm; }
-    body { padding: 0; font-size: 10pt; line-height: 1.4; }
-    body::before, body::after, header.intro::before, .top, .links, footer,
-    .figure::before, .figure::after, .figure i, h1::after, h2::before { display: none; }
-    h2 { background: none; color: #000; padding: 0; }
-    .months, .legend, .entries i, .note, .year:not(:has(.entries)) { display: none; }
-    .entries li { grid-template-columns: 3.2em minmax(0, 1fr); }
-    .year h3 { font-size: 11pt; }
-    code { background: none; padding: 0; }
-    .meta { background: none; padding: 0; }
-    dl.skills dt { border: 0; padding: 0; }
-    header.intro { padding-block: 0 12pt; }
-    .who { margin-bottom: 10pt; gap: 14pt; }
-    .figure { width: 64pt; height: 64pt; }
-    .photo { left: 0; top: 0; width: 64pt; height: 64pt; border-width: 1pt; }
-    h1 { font-size: 22pt; }
-    .summary { font-size: 10pt; max-width: none; margin-bottom: 8pt; }
-    section { padding-block: 10pt; gap: 8pt 16pt; grid-template-columns: 96pt minmax(0, 1fr); border-top-width: 1pt; }
-    .items { gap: 10pt; }
-    .item { break-inside: avoid; }
-    .soon, .lead, .tally, .nums { display: none; }
-    .cat, .cat.night, .cat.done { border: 0; padding: 0; background: none; color: #000; }
-    .feat { padding: 0; border: 0; box-shadow: none; }
-    .feat h3 { font-size: 10.5pt; }
-    .item ul.chips li { background: none; padding: 0; }
-    .item ul.chips li:not(:last-child)::after { content: " ·"; }
-    .item h3 { font-size: 10.5pt; }
-    .item h3 a::after { content: ""; }
-    .item p, .item ul { max-width: none; }
-    a { text-decoration: none; }
-  }
-</style>
+<meta name="description" content="Data Engineer · PySpark, AWS y SQL. CV y proyectos.">
+<link rel="preload" href="fonts/funnel-display-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/", "three/examples/jsm/": "./vendor/three/addons/", "postprocessing": "./vendor/postprocessing-stub.js", "n8ao": "./vendor/n8ao/N8AO.js" } }</script>
 </head>
 <body>
-<div class="wrap">
+<canvas id="room" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
 
-  <div class="top">
-    <nav aria-label="Secciones">
-      <a href="#experiencia"><span lang="es">Experiencia</span><span lang="en">Experience</span></a>
-      <a href="#habilidades"><span lang="es">Habilidades</span><span lang="en">Skills</span></a>
-      <a href="#educacion"><span lang="es">Educación</span><span lang="en">Education</span></a>
-      <a href="#formacion"><span lang="es">Educación continua</span><span lang="en">Continuing education</span></a>
-      <a href="#proyectos"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
-    </nav>
-    <div class="actions">
-      <button type="button" id="print"><span lang="es">Guardar CV en PDF</span><span lang="en">Save CV as PDF</span></button>
-      <button type="button" id="lang" aria-label="Cambiar idioma / Switch language"><span lang="es">EN</span><span lang="en">ES</span></button>
-    </div>
-  </div>
+<div class="corner">
+  <button type="button" id="print"><span lang="es">Guardar CV en PDF</span><span lang="en">Save CV as PDF</span></button>
+  <button type="button" id="lang" aria-label="Cambiar idioma / Switch language"><span lang="es">EN</span><span lang="en">ES</span></button>
+</div>
 
-  <header class="intro">
-    <div class="who">
-      <div class="figure"><i></i><img class="photo" src="assets/kevin.jpg" width="128" height="128" alt="Foto de Kevin Mondragon Tapia"></div>
-      <div>
-    <h1>Kevin Mondragon Tapia</h1>
-    <p class="role">
-      <span lang="es">Backend Developer (Java · Spring Boot) · en transición a Data Engineering</span>
-      <span lang="en">Backend Developer (Java · Spring Boot) · transitioning to Data Engineering</span>
-    </p>
-      </div>
-    </div>
-    <p class="summary" lang="es">Desarrollador backend con experiencia en Java y Spring Boot construyendo microservicios y APIs REST para banca (Santander México). Actualmente participo como analista en un proyecto de datos sobre AWS (PySpark, EMR Serverless, S3, Parquet) y me formo en ingeniería de datos con la Maestría en Big Data de UNIR. Uso herramientas de IA para acelerar el desarrollo.</p>
-    <p class="summary" lang="en">Backend developer experienced in Java and Spring Boot, building microservices and REST APIs for banking (Santander Mexico). Currently working as an analyst on an AWS data project (PySpark, EMR Serverless, S3, Parquet) and studying data engineering through a Master's in Big Data at UNIR. I use AI tools to speed up development.</p>
+<header class="title">
+  <p class="place"><span lang="es">Querétaro, México</span><span lang="en">Querétaro, Mexico</span> · <span id="clock">--:--</span></p>
+  <h1>Kevin Mondragon Tapia</h1>
+  <p class="role"><span lang="es">Data Engineer · PySpark, AWS y SQL</span><span lang="en">Data Engineer · PySpark, AWS and SQL</span></p>
+</header>
+
+<nav class="dock" aria-label="Explorar el cuarto">
+  <button type="button" data-spot="overview" aria-current="location" title="Volver al cuarto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3.5 7.5h-15z"/><path d="M12 10.5V18"/><path d="M8 21h8"/></svg><span><span lang="es">Cuarto</span><span lang="en">Room</span></span></button>
+  <button type="button" data-spot="ventana" title="Sobre mí y contacto, en la ventana"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c1.4-3.8 4.3-5.8 7.5-5.8s6.1 2 7.5 5.8"/></svg><span><span lang="es">Sobre mí</span><span lang="en">About</span></span></button>
+  <button type="button" data-spot="monitor" title="Experiencia y proyectos, en el monitor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8.5 20h7M12 16v4"/></svg><span><span lang="es">Trabajo</span><span lang="en">Work</span></span></button>
+  <button type="button" data-spot="corcho" title="Formación y habilidades, en el corcho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="15" rx="1"/><path d="M6.5 7.5h5v5h-5z"/><path d="M14 8h3.5M14 11h3.5M6.5 15.5h11"/></svg><span><span lang="es">Formación</span><span lang="en">Education</span></span></button>
+  <button type="button" data-spot="todo" title="El CV completo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg><span><span lang="es">CV</span><span lang="en">CV</span></span></button>
+</nav>
+
+<p class="hint" id="hint" aria-hidden="true"></p>
+
+<aside class="reader" id="reader" tabindex="-1" aria-label="CV">
+  <button type="button" class="close" id="close"><span lang="es">← Volver al cuarto</span><span lang="en">← Back to the room</span></button>
+  <p class="kicker" id="kicker"></p>
+
+  <section id="sobre-mi" data-spot="ventana">
+    <h2><span lang="es">Sobre mí</span><span lang="en">About</span></h2>
+    <p class="summary" lang="es">Data Engineer en Minsait. Diseño y construyo pipelines ETL/ELT sobre AWS para el sector financiero, con Python, PySpark, EMR Serverless, Glue, S3 y KMS. Automaticé procesos que redujeron un 50% el tiempo operativo. Vengo de backend (Java, Spring Boot, microservicios), lo que me da buena base en arquitectura y diseño de sistemas. Estudio la Maestría en Big Data de UNIR.</p>
+    <p class="summary" lang="en">Data Engineer at Minsait. I design and build ETL/ELT pipelines on AWS for the financial sector, using Python, PySpark, EMR Serverless, Glue, S3 and KMS. I automated processes that cut operating time by 50%. I come from backend engineering (Java, Spring Boot, microservices), which gives me a solid base in architecture and system design. Currently studying a Master's in Big Data at UNIR.</p>
     <ul class="contact">
-      <li><span lang="es">Querétaro, México</span><span lang="en">Querétaro, Mexico</span></li>
-      <li><a href="mailto:kevinmondragondev@gmail.com">kevinmondragondev@gmail.com</a></li>
-      <li><a href="https://github.com/KevinMondragonDev">github.com/KevinMondragonDev</a></li>
+    <li><span lang="es">Querétaro, México</span><span lang="en">Querétaro, Mexico</span></li>
+    <li><a href="mailto:kevinmondragondev@gmail.com">kevinmondragondev@gmail.com</a></li>
+    <li><a href="https://github.com/KevinMondragonDev">github.com/KevinMondragonDev</a></li>
     </ul>
-  </header>
+  </section>
 
-  <section id="experiencia">
+  <section id="experiencia" data-spot="monitor">
     <h2><span lang="es">Experiencia</span><span lang="en">Experience</span></h2>
     <div class="items">
 
       <article class="item">
         <div class="head">
-          <h3><span lang="es">Analista de ETL / Datos</span><span lang="en">ETL / Data Analyst</span></h3>
+          <h3>Data Engineer</h3>
           <span class="meta"><span lang="es">feb 2026 – actualidad</span><span lang="en">Feb 2026 – Present</span></span>
         </div>
         <p class="sub"><span lang="es">Minsait (Indra) · cliente Santander México · Querétaro</span><span lang="en">Minsait (Indra) · client Santander Mexico · Querétaro</span></p>
         <ul lang="es">
-          <li>Participo en un proyecto de procesamiento de datos bancarios sobre AWS (PySpark, EMR Serverless, S3, Parquet): análisis de requerimientos, revisión de procesos y sesiones técnicas con el equipo.</li>
-          <li>Desarrollé de forma individual, con apoyo de herramientas de IA, una automatización en Python para la gestión de campañas integrada con Oracle.</li>
+          <li>Diseño e implemento pipelines ETL/ELT sobre AWS para procesar información del sector financiero.</li>
+          <li>Proceso archivos Parquet de forma distribuida con PySpark y Amazon EMR Serverless; los metadatos viven en AWS Glue Data Catalog.</li>
+          <li>Almacenamiento y cifrado con Amazon S3 y AWS KMS; credenciales y rotación de secretos con AWS Secrets Manager.</li>
+          <li>Automatizaciones en Python que integran Oracle con plataformas externas por APIs REST: el tiempo operativo bajó un 50%.</li>
+          <li>Infraestructura serverless y procesamiento bajo demanda para bajar costos.</li>
         </ul>
         <ul lang="en">
-          <li>Contribute to a banking data processing project on AWS (PySpark, EMR Serverless, S3, Parquet): requirements analysis, process reviews and technical sessions with the team.</li>
-          <li>Independently built, with AI-assisted development, a Python campaign automation integrated with Oracle.</li>
+          <li>Design and build ETL/ELT pipelines on AWS that process financial-sector data.</li>
+          <li>Distributed processing of Parquet files with PySpark on Amazon EMR Serverless, with metadata in the AWS Glue Data Catalog.</li>
+          <li>Storage and encryption with Amazon S3 and AWS KMS; credentials and secret rotation with AWS Secrets Manager.</li>
+          <li>Python automations integrating Oracle with external platforms through REST APIs, cutting operating time by 50%.</li>
+          <li>Serverless, on-demand processing to keep costs down.</li>
         </ul>
       </article>
 
       <article class="item">
         <div class="head">
           <h3>Backend Developer</h3>
-          <span class="meta"><span lang="es">dic 2024 – feb 2026</span><span lang="en">Dec 2024 – Feb 2026</span></span>
+          <span class="meta"><span lang="es">dic 2024 – may 2026</span><span lang="en">Dec 2024 – May 2026</span></span>
         </div>
         <p class="sub"><span lang="es">Minsait (Indra) · cliente Santander México · Querétaro</span><span lang="en">Minsait (Indra) · client Santander Mexico · Querétaro</span></p>
         <ul lang="es">
@@ -370,46 +93,52 @@
 
       <article class="item">
         <div class="head">
-          <h3><span lang="es">Backend Developer (prácticas)</span><span lang="en">Backend Developer (Intern)</span></h3>
+          <h3><span lang="es">Desarrollador de agentes de IA</span><span lang="en">AI Agent Developer</span></h3>
           <span class="meta"><span lang="es">abr 2024 – ago 2024</span><span lang="en">Apr 2024 – Aug 2024</span></span>
         </div>
-        <p class="sub">TECNIVA</p>
-        <ul lang="es"><li>Desarrollé APIs con Node.js/TypeScript integradas con OpenAI para agentes conversacionales, sobre MongoDB y MySQL, con despliegue en Docker/GCP.</li></ul>
-        <ul lang="en"><li>Built Node.js/TypeScript APIs integrated with OpenAI for conversational agents (MongoDB, MySQL, Docker, GCP).</li></ul>
+        <p class="sub"><span lang="es">TECNIVA · contrato temporal · Querétaro</span><span lang="en">TECNIVA · fixed-term contract · Querétaro</span></p>
+        <ul lang="es">
+          <li>Agentes conversacionales con modelos de OpenAI, del levantamiento de requerimientos al despliegue: una demo de atención al cliente para BUPA, agenda de citas médicas y consulta inmobiliaria.</li>
+          <li>APIs REST con Node.js, Express y TypeScript sobre MongoDB y MySQL, en Docker sobre Linux y GCP.</li>
+        </ul>
+        <ul lang="en">
+          <li>Conversational agents on OpenAI models, from requirements to production: a customer-service demo for BUPA, medical appointment scheduling and real-estate enquiries.</li>
+          <li>REST APIs with Node.js, Express and TypeScript on MongoDB and MySQL, deployed with Docker on Linux and GCP.</li>
+        </ul>
       </article>
 
       <article class="item">
         <div class="head">
-          <h3><span lang="es">Backend Developer (prácticas)</span><span lang="en">Backend Developer (Intern)</span></h3>
+          <h3><span lang="es">Desarrollador de agentes conversacionales (prácticas)</span><span lang="en">Conversational Agent Developer (Intern)</span></h3>
           <span class="meta"><span lang="es">jul 2023 – jul 2024</span><span lang="en">Jul 2023 – Jul 2024</span></span>
         </div>
         <p class="sub">Politécnica de Santa Rosa</p>
-        <ul lang="es"><li>Construí el backend de un agente conversacional institucional para estudiantes (Node.js, TypeScript, MongoDB, Docker en Linux).</li></ul>
-        <ul lang="en"><li>Built the backend of an institutional chatbot for students (Node.js, TypeScript, MongoDB, Docker on Linux).</li></ul>
+        <ul lang="es"><li>Asistente institucional en producción que orienta a estudiantes sobre servicios escolares, inglés y vinculación (Node.js, TypeScript, BuilderBot, MongoDB, MySQL, Docker en Linux). El proyecto me valió una beca del 50%.</li></ul>
+        <ul lang="en"><li>Institutional assistant in production that guides students on school services, English classes and outreach programs (Node.js, TypeScript, BuilderBot, MongoDB, MySQL, Docker on Linux). It earned me a 50% scholarship.</li></ul>
       </article>
 
     </div>
   </section>
 
-  <section id="habilidades">
+  <section id="habilidades" data-spot="corcho">
     <h2><span lang="es">Habilidades</span><span lang="en">Skills</span></h2>
     <dl class="skills">
-      <dt>Backend</dt>
-      <dd><span lang="es">Java, Spring Boot, APIs REST, microservicios</span><span lang="en">Java, Spring Boot, REST APIs, microservices</span></dd>
-      <dt><span lang="es">Lenguajes y datos</span><span lang="en">Languages &amp; data</span></dt>
-      <dd>Python, SQL</dd>
+      <dt><span lang="es">Datos</span><span lang="en">Data</span></dt>
+      <dd><span lang="es">Python, PySpark, SQL, ETL/ELT, Parquet</span><span lang="en">Python, PySpark, SQL, ETL/ELT, Parquet</span></dd>
+      <dt>AWS</dt>
+      <dd>EMR Serverless, Glue Data Catalog, S3, KMS, Secrets Manager</dd>
       <dt><span lang="es">Bases de datos</span><span lang="en">Databases</span></dt>
-      <dd>Oracle, PostgreSQL, MongoDB</dd>
+      <dd>Oracle, PostgreSQL, MySQL, MongoDB</dd>
+      <dt>Backend</dt>
+      <dd><span lang="es">Java, Spring Boot, Node.js, TypeScript, APIs REST, microservicios</span><span lang="en">Java, Spring Boot, Node.js, TypeScript, REST APIs, microservices</span></dd>
       <dt><span lang="es">Herramientas</span><span lang="en">Tools</span></dt>
-      <dd>Docker, Git, Linux, CI/CD</dd>
+      <dd>Docker, Git, Linux, CI/CD, Scrum</dd>
       <dt><span lang="es">IA</span><span lang="en">AI</span></dt>
-      <dd><span lang="es">Desarrollo asistido por IA, integración con OpenAI</span><span lang="en">AI-assisted development, OpenAI integration</span></dd>
-      <dt><span lang="es">En formación</span><span lang="en">Currently learning</span></dt>
-      <dd><span lang="es">PySpark, AWS (S3, EMR, Glue), ingeniería de datos</span><span lang="en">PySpark, AWS (S3, EMR, Glue), data engineering</span></dd>
+      <dd><span lang="es">Agentes conversacionales, integración con OpenAI</span><span lang="en">Conversational agents, OpenAI integration</span></dd>
     </dl>
   </section>
 
-  <section id="educacion">
+  <section id="educacion" data-spot="corcho">
     <h2><span lang="es">Educación</span><span lang="en">Education</span></h2>
     <div class="items">
       <article class="item">
@@ -418,6 +147,13 @@
           <span class="meta"><span lang="es">2026 – 2028 · en curso</span><span lang="en">2026 – 2028 · in progress</span></span>
         </div>
         <p class="sub"><span lang="es">UNIR México</span><span lang="en">UNIR Mexico</span></p>
+      </article>
+      <article class="item">
+        <div class="head">
+          <h3><span lang="es">Diplomado en Ciencia de Datos</span><span lang="en">Diploma in Data Science</span></h3>
+          <span class="meta"><span lang="es">jul – dic 2026</span><span lang="en">Jul – Dec 2026</span></span>
+        </div>
+        <p class="sub">MIU City University Miami</p>
       </article>
       <article class="item">
         <div class="head">
@@ -432,17 +168,19 @@
         </div>
         <ul lang="es">
           <li>Inglés B2, iTEP (2025) · Español nativo</li>
+          <li>Introducción a la Inteligencia Artificial, Founderz (2026)</li>
           <li>NestJS, DevTalles (2024)</li>
         </ul>
         <ul lang="en">
           <li>English B2, iTEP (2025) · Spanish (native)</li>
+          <li>Introduction to Artificial Intelligence, Founderz (2026)</li>
           <li>NestJS, DevTalles (2024)</li>
         </ul>
       </article>
     </div>
   </section>
 
-  <section id="formacion">
+  <section id="formacion" data-spot="corcho">
     <h2><span lang="es">Educación continua</span><span lang="en">Continuing education</span></h2>
     <div class="items">
       <ul class="legend">
@@ -456,12 +194,10 @@
     </div>
   </section>
 
-  <!-- Proyectos: solo repositorios con prefijo "DevSandbox-" (pequeños) o "NightBuilds-" (grandes).
-       Lo terminado va arriba y destacado; lo que está sin empezar va en gris, nunca como proyecto hecho. -->
-  <section id="proyectos">
+  <section id="proyectos" data-spot="monitor">
     <h2><span lang="es">Proyectos</span><span lang="en">Projects</span></h2>
     <div class="items">
-      <p class="lead"><span lang="es">Lo que ya construí y lo que estoy construyendo para pasar de backend a ingeniería de datos. Cada proyecto tiene su propio repositorio.</span><span lang="en">What I have built and what I am building to move from backend to data engineering. Every project has its own repository.</span></p>
+      <p class="lead"><span lang="es">Lo que ya construí y lo que estoy construyendo para crecer en ingeniería de datos. Cada proyecto tiene su propio repositorio.</span><span lang="en">What I have built and what I am building to grow as a data engineer. Every project has its own repository.</span></p>
       <ul class="tally">
         <li><b>1</b><span lang="es">terminado</span><span lang="en">finished</span></li>
         <li class="pend"><b>13</b><span lang="es">NightBuilds en construcción</span><span lang="en">NightBuilds under construction</span></li>
@@ -499,7 +235,7 @@
           <h3><span lang="es">En construcción</span><span lang="en">Under construction</span></h3>
           <span class="progress"><span lang="es">0 de 20 terminados</span><span lang="en">0 of 20 finished</span></span>
         </div>
-        <p class="sub"><span lang="es">Mi plan de práctica en ingeniería de datos: 20 retos ya definidos, con su problema, sus datos y su repositorio público. Todavía no empiezo ninguno; cada tarjeta dejará de ser gris cuando lo termine.</span><span lang="en">My data engineering practice plan: 20 challenges already defined, each with its problem, data and public repository. I have not started any yet; a card stops being grey once I finish it.</span></p>
+        <p class="sub"><span lang="es">Mi plan de práctica en ingeniería de datos: 20 retos ya definidos, con su problema, sus datos y su repositorio público. Todavía no empiezo ninguno; cada uno pasa al tablero cuando lo termine.</span><span lang="en">My data engineering practice plan: 20 challenges already defined, each with its problem, data and public repository. I have not started any yet; each one moves onto the board once I finish it.</span></p>
 
         <details class="group">
           <summary><span class="cat night">NightBuilds</span> <span class="count">13</span> <span class="more"><span lang="es">Ver los proyectos grandes</span><span lang="en">Show the larger projects</span></span></summary>
@@ -619,11 +355,9 @@
       </div>
     </div>
   </section>
+</aside>
 
-  <footer><i></i><i></i><i></i>© 2026 Kevin Mondragon Tapia</footer>
-</div>
-
-<script>
+<script type="module">
   const root = document.documentElement;
   const setLang = (lang) => {
     root.dataset.lang = lang;
@@ -639,7 +373,10 @@
   // programa terminado (fecha = "AAAA-MM"; tipo: "certificacion" | "curso" | "programa"). Ejemplo:
   //   { fecha: "2026-11", tipo: "curso", es: "Nombre del curso", en: "Course name", emisor: "Plataforma" },
   const DESDE = "2026-10", HASTA = "2027-12";
-  const FORMACION = [];
+  const FORMACION = [
+    { fecha: "2026-12", tipo: "curso", es: "Introducción a la Inteligencia Artificial", en: "Introduction to Artificial Intelligence", emisor: "Founderz" },
+    { fecha: "2026-12", tipo: "programa", es: "Diplomado en Ciencia de Datos", en: "Diploma in Data Science", emisor: "MIU City University Miami" },
+  ];
   const TIPOS = {
     certificacion: ["var(--red)", "var(--on-red)"],
     curso: ["var(--blue)", "var(--on-blue)"],
@@ -666,8 +403,72 @@
     return `<div class="year"><h3>${anio}</h3><ul class="months" aria-hidden="true">${celdas}</ul>${lista ? `<ul class="entries">${lista}</ul>` : ""}</div>`;
   }).join("");
 
+
   document.getElementById("lang").addEventListener("click", () => setLang(root.dataset.lang === "es" ? "en" : "es"));
   document.getElementById("print").addEventListener("click", () => window.print());
+
+  // La hora de Querétaro
+  const clock = document.getElementById("clock");
+  const fmt = new Intl.DateTimeFormat("es-MX", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "America/Mexico_City" });
+  const tick = () => { clock.textContent = fmt.format(new Date()); };
+  tick(); setInterval(tick, 20000);
+
+  // El lector
+  const reader = document.getElementById("reader");
+  const kicker = document.getElementById("kicker");
+  const hint = document.getElementById("hint");
+  const sections = [...reader.querySelectorAll(":scope > section")];
+  const NAMES = {
+    monitor: ["El monitor", "The monitor"], corcho: ["El corcho", "The corkboard"],
+    ventana: ["La ventana", "The window"], todo: ["El CV completo", "The full CV"],
+  };
+  const HINTS = {
+    monitor: ["El monitor — experiencia y proyectos", "The monitor — experience and projects"],
+    corcho: ["El corcho — formación y habilidades", "The corkboard — education and skills"],
+    ventana: ["La ventana — sobre mí y contacto", "The window — about and contact"],
+  };
+  const pair = ([es, en]) => `<span lang="es">${es}</span><span lang="en">${en}</span>`;
+  let room = null, lastButton = null;
+
+  function open(spot) {
+    sections.forEach((s) => { s.hidden = spot !== "todo" && s.dataset.spot !== spot; });
+    kicker.innerHTML = pair(NAMES[spot]);
+    root.classList.add("reading");
+    mark(spot);
+    reader.scrollTop = 0;
+    const wide = matchMedia("(min-width: 761px)").matches;
+    room?.focus(spot, wide ? { x: reader.offsetWidth / 2, y: 0 } : { x: 0, y: reader.offsetHeight / 2 });
+    setTimeout(() => reader.focus({ preventScroll: true }), 50);
+  }
+  function close() {
+    if (!root.classList.contains("reading")) return;
+    root.classList.remove("reading");
+    mark("overview");
+    room?.focus("overview");
+    lastButton?.focus({ preventScroll: true });
+  }
+  const dockButtons = [...document.querySelectorAll(".dock button")];
+  const mark = (spot) => dockButtons.forEach((b) => (b.dataset.spot === spot ? b.setAttribute("aria-current", "location") : b.removeAttribute("aria-current")));
+  dockButtons.forEach((b) => b.addEventListener("click", () => { lastButton = b; b.dataset.spot === "overview" ? close() : open(b.dataset.spot); }));
+  document.getElementById("close").addEventListener("click", close);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+  window.addEventListener("pointermove", (e) => { hint.style.transform = `translate(${e.clientX + 16}px, ${e.clientY + 18}px)`; });
+
+  const webgl = (() => { try { return !!document.createElement("canvas").getContext("webgl2"); } catch (e) { return false; } })();
+  if (!webgl) {
+    root.classList.add("flat");
+  } else {
+    try {
+      const { startRoom } = await import("./room.js");
+      room = await startRoom({ canvas: document.getElementById("room"), reduceMotion: matchMedia("(prefers-reduced-motion: reduce)").matches });
+      room.onHover = (spot) => { if (spot) hint.innerHTML = pair(HINTS[spot]); hint.classList.toggle("on", !!spot); };
+      room.onPick = (spot) => { lastButton = document.querySelector(`.dock [data-spot="${spot}"]`); open(spot); };
+      requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add("ready")));
+    } catch (err) {
+      console.error(err);
+      root.classList.add("flat");
+    }
+  }
 </script>
 </body>
 </html>

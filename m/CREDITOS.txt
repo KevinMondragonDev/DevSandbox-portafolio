@@ -1,0 +1,5 @@
+Modelos y texturas de Poly Haven (https://polyhaven.com), licencia CC0.
+desk_lamp_arm_01, dining_chair_02, mid_century_lounge_chair, vintage_wooden_drawer_01,
+old_bed_frame, book_encyclopedia_set_01, potted_plant_02, wooden_table_02,
+wooden_floor_02, painted_plaster_wall, rough_linen.
+Texturas reducidas a 1024/512 px para la web.
