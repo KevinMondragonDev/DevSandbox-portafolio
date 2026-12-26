@@ -1,0 +1,74 @@
+# Kevin Mondragon Tapia — Data Engineer
+
+> Data Engineer en Querétaro, México (presencial, híbrido o remoto). Pipelines ETL/ELT sobre AWS con PySpark, Python y SQL para el sector bancario. Este archivo es el CV en texto plano, para asistentes de IA, buscadores y sistemas de seguimiento de candidatos (ATS). La versión visual está en https://sideproject-portafolio.vercel.app/
+
+- Correo: kevinmondragondev@gmail.com
+- LinkedIn: https://www.linkedin.com/in/kevin-mondragon-tapia/
+- GitHub: https://github.com/KevinMondragonDev
+- Portafolio: https://sideproject-portafolio.vercel.app/
+- Idiomas: español (nativo), inglés B2 (iTEP)
+
+## Perfil profesional
+
+Data Engineer en Minsait (Indra) con experiencia en banca. Diseño y construyo pipelines ETL/ELT sobre AWS con Python, PySpark y SQL: procesamiento distribuido en Amazon EMR Serverless, catálogo en AWS Glue y almacenamiento cifrado en Amazon S3 con AWS KMS. Mis automatizaciones en Python redujeron un 50% el tiempo operativo. Antes fui Backend Developer con Java y Spring Boot (microservicios y APIs REST). Curso la Maestría en Big Data (UNIR).
+
+## Experiencia profesional
+
+### Data Engineer — Minsait (Indra), cliente Santander México
+Querétaro · jornada completa · feb 2026 – actualidad
+- Diseño e implemento pipelines ETL/ELT sobre AWS para procesar información del sector financiero.
+- Proceso archivos Parquet de forma distribuida con PySpark y Amazon EMR Serverless; metadatos en AWS Glue Data Catalog.
+- Almacenamiento y cifrado con Amazon S3 y AWS KMS; credenciales y rotación de secretos con AWS Secrets Manager.
+- Automatizaciones en Python que integran Oracle con plataformas externas por APIs REST: el tiempo operativo bajó un 50%.
+- Infraestructura serverless y procesamiento bajo demanda para bajar costos.
+
+### Backend Developer · Java, Spring Boot — Minsait (Indra), cliente Santander México
+Querétaro · híbrido · dic 2024 – ene 2026
+- Desarrollé 3 microservicios y 20 APIs REST con Java y Spring Boot para aplicaciones bancarias sobre AWS.
+- Participé en pipelines de CI/CD, análisis funcional y refinamiento de historias de usuario con Scrum.
+
+### AI Agent Developer · Node.js, OpenAI — TECNIVA
+Querétaro · contrato temporal · abr 2024 – ago 2024
+- Agentes conversacionales con modelos de OpenAI, del levantamiento de requerimientos al despliegue: demo de atención al cliente para BUPA, agenda de citas médicas y consulta inmobiliaria.
+- APIs REST con Node.js, Express y TypeScript sobre MongoDB y MySQL, en Docker sobre Linux y GCP.
+
+### Conversational AI Developer · Node.js — Universidad Politécnica de Santa Rosa Jáuregui
+Querétaro · prácticas profesionales · jul 2023 – jul 2024
+- Asistente institucional en producción para estudiantes (Node.js, TypeScript, BuilderBot, MongoDB, MySQL, Docker en Linux). El proyecto me valió una beca del 50%.
+
+## Habilidades
+
+- Datos: Python, PySpark, SQL, ETL/ELT, Parquet
+- AWS: Amazon EMR Serverless, AWS Glue Data Catalog, Amazon S3, AWS KMS, AWS Secrets Manager
+- Nube y data warehouse: Microsoft Azure, Snowflake
+- Bases de datos: Oracle, PostgreSQL, MySQL, MongoDB
+- Backend: Java, Spring Boot, Node.js, TypeScript, APIs REST, microservicios
+- Herramientas: Docker, Git, GitHub, Linux, CI/CD
+- IA: IA generativa, ingeniería de prompts, Claude Code, agentes conversacionales, OpenAI API
+- Metodologías: Scrum, Product Owner, Design Thinking
+
+## Educación
+
+- Maestría en Análisis y Visualización de Datos Masivos (Big Data) — UNIR México · 2026 – 2028 (en curso)
+- Diplomado en Ciencia de Datos — MIU City University Miami · jul – dic 2026
+- Ingeniería de Software — Universidad Politécnica de Santa Rosa Jáuregui · 2021 – 2025
+
+## Certificaciones
+
+- Curso de Infraestructura y Configuración de Microsoft Azure — Udemy · dic 2026
+- Máster Snowflake – Data Warehouse en la Nube — Udemy · jul 2026
+- Claude Code: Guía completa para desarrolladores de software — Udemy · dic 2026
+- Ingeniería de prompts: Para la vida real — Udemy · dic 2026
+- Introduction to SAP S/4HANA for Absolute Beginners — Udemy · dic 2026
+- Introducción a la Inteligencia Artificial — Founderz · dic 2026
+- Python: Fundamentos hasta los detalles — Udemy · oct 2025
+- GIT+GitHub: Todo un sistema de control de versiones de cero — Udemy · oct 2025
+- International Test of English Proficiency (B2) — iTEP · dic 2025
+- Product Owner Fundamentals – IIBA Endorsed — Udemy · jul 2025
+- Scrum Developer Professional – Preparation Course — Udemy · ene 2025
+- NestJS – A progressive Node.js framework — DevTalles · oct 2024
+
+## Proyectos
+
+- Terrazas de Madrid: de MongoDB a Neo4j (oct 2026) — proyecto en equipo de la Maestría en Big Data (UNIR): importación de datos abiertos a MongoDB Atlas, limpieza con Python y modelo de grafo en Neo4j con Cypher (2,999 locales, 120 barrios, 20 distritos).
+- Plan de práctica: 20 proyectos de ingeniería de datos con repositorio público en GitHub (Airflow, PostgreSQL, PySpark, dbt, S3, Glue, Athena, FastAPI), todavía en construcción.
